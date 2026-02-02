@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { ArrowLeft, Clock, Users, Heart, ChefHat, Timer, Flame, BookOpen } from "lucide-react";
 import { spoonacularApi } from "../services/spoonacularApi";
 import { Calendar, Bookmark, Star } from "lucide-react";
+import AddToMealPlanModal from "../components/AddToMealPlanModal";
 
 // Import Redux hooks and actions
 import { useDispatch, useSelector } from "react-redux";
@@ -22,6 +23,7 @@ const RecipeDetailPage = () => {
   const [recipe, setRecipe] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showMealPlanModal, setShowMealPlanModal] = useState(false)
   
   // Get favorites from Redux store
   const favorites = useSelector(selectFavorites);
@@ -74,9 +76,7 @@ const RecipeDetailPage = () => {
 
   const handleAddToMealPlan = () => {
     if (!recipe) return;
-    
-    console.log('Added to meal plan:', recipe._id);
-    alert('Added to meal plan!');
+    setShowMealPlanModal(true)
   };
 
   const handleSaveToCollection = () => {
@@ -481,6 +481,11 @@ const RecipeDetailPage = () => {
           )}
         </div>
       </div>
+      <AddToMealPlanModal 
+        isOpen={showMealPlanModal}
+        onClose={() => setShowMealPlanModal(false)}
+        recipe={recipe}
+        />
     </div>
   );
 };
