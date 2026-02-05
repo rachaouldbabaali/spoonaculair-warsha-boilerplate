@@ -47,11 +47,14 @@ export const selectMealByDayAndType = (state, day, mealType) => {
 };
 export const selectMealByDay = (state, day) => {
   const mealTypes = ["Breakfast", "Lunch", "Dinner"];
+  const dayMeals = {};
   mealTypes.forEach((mealType) => {
     const key = `${day}-${mealType}`;
-    dayMeals = [mealType] = state.mealPlan.meals[key];
+    dayMeals[mealType] = state.mealPlan.meals[key]|| null;
   });
   return dayMeals;
 };
+
+// selector to generate shopping list from mealplan 
 
 export default mealPlanSlice.reducer;
